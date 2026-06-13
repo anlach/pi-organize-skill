@@ -1,26 +1,22 @@
 ---
 name: organize
-description: Proposes and optionally applies a directory reorganization for the current directory. Use when the user wants to tidy, sort, or restructure files.
+description: Proposes and executes directory restructuring for the current directory. Use when the user wants to tidy, sort, or reorganize files.
 ---
 
 # Organize
 
-Analyzes files in the current directory and proposes a new structure.
+## Goal
 
-## Usage
+Analyze the current directory and propose a new structure that keeps no directory above 100 files or 1 GB.
 
-```bash
-./organize.sh
-```
+## Rules
 
-The script will:
-1. Scan the current directory (non-recursively, excluding hidden files and this skill's own files).
-2. Propose a new directory structure grouped by file type and date.
-3. Print a preview of moves without modifying anything.
-4. Prompt for confirmation before making any changes.
-
-## Goals
-
-- No directory should exceed 100 files.
-- No directory should exceed 1GB total.
-- Grouping by file extension first, then by year if a directory would be too large.
+1. Use `ls`, `find`, `du`, and `stat` to inspect files.
+2. Propose a grouping strategy (e.g., by extension, by date, by project).
+3. Show the user a clear plan with before/after paths.
+4. Wait for explicit user confirmation before making changes.
+5. Execute changes using **only** these commands:
+   - `mkdir -p <dir>`
+   - `mv <src> <dst>`
+   - `rmdir <empty-dir>`
+6. Never use `rm`, `cp`, scripts, or bulk-move tools.
